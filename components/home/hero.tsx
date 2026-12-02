@@ -61,7 +61,7 @@ export function Hero() {
                 { icon: Users, label: "Expected Visitors", value: "25k+" },
                 { icon: Store, label: "Exhibitors", value: "360+" },        
                 { icon: Package, label: "Product", value: "5k+" },
-                 { icon: Globe, label: "Countries", value: "10+" },
+                 { icon: Globe, label: "Countries", value: "30+" },
               ].map(({ icon: Icon, label, value }) => (
                 <span
                   key={label}
@@ -106,7 +106,7 @@ export function Hero() {
                 { icon: Users, label: "Expected Visitors", value: "25k+" },
                 { icon: Store, label: "Exhibitors", value: "360+" },        
                 { icon: Package, label: "Product", value: "5k+" },
-                 { icon: Globe, label: "Countries", value: "10+" },
+                 { icon: Globe, label: "Countries", value: "30+" },
                 
               ].map(({ icon: Icon, label, value }) => (
                 <span key={label} className="flex items-center gap-3">

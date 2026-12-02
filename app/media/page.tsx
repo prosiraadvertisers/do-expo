@@ -82,7 +82,7 @@ const NEWS_ITEMS = [
   {
     category: "International Trade",
     date: "28 Jan 2027",
-    title: "10+ countries confirm participation",
+    title: "30+ countries confirm participation",
     desc: "Global buyers, exporters and trade organizations are preparing to showcase opportunities from around the world.",
   },
   {
@@ -119,7 +119,7 @@ const PRESS_RELEASES = [
       "Official fact sheet covering exhibitor numbers, hall layout, visitor projections and international delegations.",
   },
   {
-    title: "Trade Delegations from 10+ Countries in Process",
+    title: "Trade Delegations from 30+ Countries in Process",
     date: "28 Jan 2027",
     summary:
       "A detailed breakdown of confirmed international buyer delegations and their sectors of interest.",
