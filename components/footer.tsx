@@ -70,7 +70,7 @@ export function Footer() {
               >
                 Our Portfolio
               </FooterLink>
-              <FooterLink href="/">Career</FooterLink>
+              <FooterLink href="/career">Career</FooterLink>
               <FooterLink href="/">Volunteer's</FooterLink>
               <FooterLink href="/">Become Media Partner</FooterLink>
               <FooterLink href="/">Join doexim Network</FooterLink>

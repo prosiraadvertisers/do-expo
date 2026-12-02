@@ -311,6 +311,14 @@ function AboutDropdown() {
                Board of Commitee
             </Link>
           </li>
+          <li>
+            <Link
+              href="/career"
+              className="block rounded-lg px-4 py-3 text-sm font-medium hover:bg-muted hover:text-primary"
+            >
+              Career
+            </Link>
+          </li>
 
           <li>
             <Link
@@ -482,6 +490,13 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
                 className="block rounded-lg px-4 py-3 text-sm text-foreground/80 hover:bg-muted hover:text-primary"
               >
                 Board of Commitee
+              </Link>
+              <Link
+                href="/career"
+                onClick={onClose}
+                className="block rounded-lg px-4 py-3 text-sm text-foreground/80 hover:bg-muted hover:text-primary"
+              >
+                Career
               </Link>
               <Link
                 href="/about#faq"
