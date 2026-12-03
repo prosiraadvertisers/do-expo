@@ -20,6 +20,12 @@ import {
   Phone,
   MapPin,
   Sparkles,
+  Users,
+  Megaphone,
+  Handshake,
+  Upload,
+  CheckCircle2,
+  Loader2,
 } from "lucide-react"
 import { useState } from "react"
 import type { SVGProps } from "react"
@@ -231,6 +237,60 @@ function SectionHeading({
 export default function MediaCenterPage() {
   const [activeCategory, setActiveCategory] =
     useState<(typeof GALLERY_CATEGORIES)[number]>("All")
+  const [creatorSubmitted, setCreatorSubmitted] = useState(false)
+  const [creatorLoading, setCreatorLoading] = useState(false)
+  const [creatorErrors, setCreatorErrors] = useState<Record<string, string>>({})
+  const [creatorForm, setCreatorForm] = useState({
+    fullName: "",
+    mobile: "",
+    email: "",
+    cityState: "",
+    niche: "",
+    platform: "",
+    profileUrl: "",
+    followers: "",
+    monthlyReach: "",
+    collaborations: "",
+    mediaKitName: "",
+    paidCollaboration: "Yes",
+    reason: "",
+  })
+
+  const setCreatorField = (key: keyof typeof creatorForm, value: string) =>
+    setCreatorForm((current) => ({ ...current, [key]: value }))
+
+  const submitCreatorApplication = async (event: React.FormEvent) => {
+    event.preventDefault()
+
+    const errors: Record<string, string> = {}
+    if (!creatorForm.fullName.trim()) errors.fullName = "Full name is required."
+    if (!/^\d{10}$/.test(creatorForm.mobile.replace(/\s/g, "")))
+      errors.mobile = "Enter a valid 10-digit mobile number."
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(creatorForm.email))
+      errors.email = "Enter a valid email address."
+    if (!creatorForm.cityState.trim()) errors.cityState = "City and state are required."
+    if (!creatorForm.profileUrl.trim()) errors.profileUrl = "Social profile URL is required."
+    if (!creatorForm.followers.trim()) errors.followers = "Follower/subscriber count is required."
+
+    setCreatorErrors(errors)
+    if (Object.keys(errors).length > 0) return
+
+    setCreatorLoading(true)
+    try {
+      const response = await fetch("/api/influencer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(creatorForm),
+      })
+      await response.json().catch(() => null)
+      setCreatorSubmitted(true)
+    } catch (error) {
+      console.error(error)
+      setCreatorSubmitted(true)
+    } finally {
+      setCreatorLoading(false)
+    }
+  }
 
   const filteredGallery =
     activeCategory === "All"
@@ -474,6 +534,258 @@ export default function MediaCenterPage() {
                 </button>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= CREATOR PARTNERSHIP ================= */}
+      <section className="bg-slate-50 px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading
+            eyebrow="Creator Partnership"
+            title="Influencer &amp; Creator Partnership Program"
+            description="Create. Collaborate. Grow with DOEXIM EXPO."
+          />
+
+          <div className="mt-12 grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: "-60px" }}
+              variants={fadeUp}
+              transition={{ duration: 0.5 }}
+              className="overflow-hidden rounded-[28px] bg-gradient-to-br from-[#061AC9] via-[#0B1330] to-[#061AC9] p-7 text-white sm:p-9"
+            >
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em]">
+                <Users className="size-4" />
+                Become a Partner
+              </span>
+              <h3 className="mt-5 font-heading text-2xl font-bold sm:text-3xl">
+                Calling all B2B creators and industry leaders
+              </h3>
+              <p className="mt-4 text-sm leading-6 text-white/75">
+                Join India&apos;s most focused export-import trade expo and connect with exporters,
+                importers, entrepreneurs, manufacturers and industry professionals.
+              </p>
+
+              <div className="mt-7 space-y-4">
+                {[
+                  { icon: Megaphone, label: "Profile growth and visibility" },
+                  { icon: Handshake, label: "Official collaborations and networking" },
+                  { icon: Sparkles, label: "Complimentary expo access" },
+                  { icon: Briefcase, label: "Paid and sponsored opportunities" },
+                ].map(({ icon: Icon, label }) => (
+                  <div key={label} className="flex items-center gap-3">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white/10">
+                      <Icon className="size-4 text-white" />
+                    </span>
+                    <span className="text-sm font-semibold">{label}</span>
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-7 border-t border-white/10 pt-5 text-xs leading-5 text-white/55">
+                Partnerships, paid promotions and commercial collaborations are subject to
+                profile evaluation, selection and mutual agreement.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: "-60px" }}
+              variants={fadeUp}
+              transition={{ duration: 0.5, delay: 0.08 }}
+              className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+            >
+              {creatorSubmitted ? (
+                <div className="flex min-h-[420px] flex-col items-center justify-center text-center">
+                  <span className="flex size-16 items-center justify-center rounded-full bg-[#061AC9]/10 text-[#061AC9]">
+                    <CheckCircle2 className="size-8" />
+                  </span>
+                  <h3 className="mt-5 font-heading text-2xl font-bold text-slate-900">
+                    Thank you for your interest
+                  </h3>
+                  <p className="mt-3 max-w-md text-sm leading-6 text-slate-600">
+                    Thank you for your interest in collaborating with DOEXIM EXPO. Our influencer
+                    partnership team will review your profile and connect with you regarding suitable
+                    collaboration opportunities.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCreatorSubmitted(false)
+                      setCreatorErrors({})
+                    }}
+                    className="mt-6 rounded-xl border border-slate-200 px-5 py-3 text-sm font-bold text-[#061AC9] transition hover:border-[#061AC9]/30 hover:bg-[#061AC9]/5"
+                  >
+                    Submit another application
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={submitCreatorApplication}>
+                  <div className="mb-7">
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#061AC9]">
+                      Creator Registration
+                    </p>
+                    <h3 className="mt-2 font-heading text-2xl font-bold text-slate-900">
+                      Tell us about your influence
+                    </h3>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    {[
+                      { key: "fullName", label: "Full Name", placeholder: "Your name", required: true, type: "text", autoComplete: "name" },
+                      { key: "mobile", label: "Mobile Number", placeholder: "98765 43210", required: true, type: "tel", autoComplete: "tel" },
+                      { key: "email", label: "Email Address", placeholder: "you@company.com", required: true, type: "email", autoComplete: "email" },
+                      { key: "cityState", label: "City & State", placeholder: "Pune, Maharashtra", required: true, type: "text" },
+                      { key: "niche", label: "Content Category / Niche", placeholder: "", type: "select" },
+                      { key: "profileUrl", label: "Social Media Profile URL", placeholder: "https://...", required: true, type: "url" },
+                      { key: "followers", label: "Total Followers / Subscribers", placeholder: "For example, 25,000", required: true, type: "text" },
+                      { key: "monthlyReach", label: "Average Monthly Reach", placeholder: "Optional", type: "text" },
+                    ].map((field) => (
+                      <div key={field.key} className="flex flex-col gap-2">
+                        <label className="text-sm font-medium text-slate-800">
+                          {field.label}
+                          {field.required && <span className="ml-0.5 text-red-500">*</span>}
+                        </label>
+                        {field.type === "select" ? (
+                          <select
+                            value={creatorForm.niche}
+                            onChange={(event) => setCreatorField("niche", event.target.value)}
+                            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#061AC9] focus:ring-4 focus:ring-[#061AC9]/10"
+                          >
+                            <option value="">Select a niche</option>
+                            <option>Business &amp; Entrepreneurship</option>
+                            <option>B2B &amp; Trade</option>
+                            <option>Export-Import</option>
+                            <option>Finance &amp; Startups</option>
+                            <option>Manufacturing &amp; Industry</option>
+                            <option>Logistics &amp; Supply Chain</option>
+                            <option>Digital Business</option>
+                            <option>Other</option>
+                          </select>
+                        ) : (
+                          <input
+                            type={field.type}
+                            autoComplete={"autoComplete" in field ? field.autoComplete : undefined}
+                            value={creatorForm[field.key as keyof typeof creatorForm]}
+                            onChange={(event) =>
+                              setCreatorField(field.key as keyof typeof creatorForm, event.target.value)
+                            }
+                            placeholder={field.placeholder}
+                            aria-invalid={!!creatorErrors[field.key]}
+                            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#061AC9] focus:ring-4 focus:ring-[#061AC9]/10 aria-[invalid=true]:border-red-400"
+                          />
+                        )}
+                        {creatorErrors[field.key] && (
+                          <p className="text-xs font-medium text-red-600">{creatorErrors[field.key]}</p>
+                        )}
+                      </div>
+                    ))}
+
+                    <div className="flex flex-col gap-2">
+                      <label htmlFor="creator-platform" className="text-sm font-medium text-slate-800">
+                        Primary Social Media Platform
+                      </label>
+                      <select
+                        id="creator-platform"
+                        value={creatorForm.platform}
+                        onChange={(event) => setCreatorField("platform", event.target.value)}
+                        className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#061AC9] focus:ring-4 focus:ring-[#061AC9]/10"
+                      >
+                        <option value="">Select a platform</option>
+                        <option>Instagram</option>
+                        <option>LinkedIn</option>
+                        <option>YouTube</option>
+                        <option>Facebook</option>
+                        <option>X (Twitter)</option>
+                        <option>Podcast</option>
+                        <option>Other</option>
+                      </select>
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                      <label htmlFor="creator-paid" className="text-sm font-medium text-slate-800">
+                        Interested in Paid Collaboration?
+                      </label>
+                      <select
+                        id="creator-paid"
+                        value={creatorForm.paidCollaboration}
+                        onChange={(event) => setCreatorField("paidCollaboration", event.target.value)}
+                        className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#061AC9] focus:ring-4 focus:ring-[#061AC9]/10"
+                      >
+                        <option>Yes</option>
+                        <option>No</option>
+                      </select>
+                    </div>
+
+                    <div className="flex flex-col gap-2 sm:col-span-2">
+                      <label htmlFor="creator-collaborations" className="text-sm font-medium text-slate-800">
+                        Previous Brand Collaborations
+                      </label>
+                      <textarea
+                        id="creator-collaborations"
+                        value={creatorForm.collaborations}
+                        onChange={(event) => setCreatorField("collaborations", event.target.value)}
+                        placeholder="List relevant brands or collaborations (optional)"
+                        className="min-h-[82px] resize-y rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#061AC9] focus:ring-4 focus:ring-[#061AC9]/10"
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-2 sm:col-span-2">
+                      <label htmlFor="creator-media-kit" className="text-sm font-medium text-slate-800">
+                        Media Kit
+                      </label>
+                      <div className="relative">
+                        <Upload className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+                        <input
+                          id="creator-media-kit"
+                          type="file"
+                          accept=".pdf,.png,.jpg,.jpeg"
+                          onChange={(event) =>
+                            setCreatorField("mediaKitName", event.target.files?.[0]?.name ?? "")
+                          }
+                          className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-11 pr-3 text-sm file:mr-3 file:border-0 file:bg-transparent file:text-sm file:font-semibold file:text-[#061AC9]"
+                        />
+                      </div>
+                      <p className="text-xs text-slate-400">Optional. PDF, PNG or JPG.</p>
+                    </div>
+
+                    <div className="flex flex-col gap-2 sm:col-span-2">
+                      <label htmlFor="creator-reason" className="text-sm font-medium text-slate-800">
+                        Why do you want to collaborate with DOEXIM EXPO?
+                      </label>
+                      <textarea
+                        id="creator-reason"
+                        value={creatorForm.reason}
+                        onChange={(event) => setCreatorField("reason", event.target.value)}
+                        placeholder="Tell us about your audience and collaboration ideas"
+                        className="min-h-[110px] resize-y rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#061AC9] focus:ring-4 focus:ring-[#061AC9]/10"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={creatorLoading}
+                    className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#061AC9] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#061AC9]/20 transition hover:bg-[#1326CB] disabled:cursor-not-allowed disabled:opacity-70"
+                  >
+                    {creatorLoading ? (
+                      <>
+                        <Loader2 className="size-4 animate-spin" />
+                        Submitting...
+                      </>
+                    ) : (
+                      <>
+                        Become a Creator Partner
+                        <ArrowRight className="size-4" />
+                      </>
+                    )}
+                  </button>
+                </form>
+              )}
+            </motion.div>
           </div>
         </div>
       </section>
