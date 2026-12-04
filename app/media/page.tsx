@@ -857,10 +857,10 @@ export default function MediaCenterPage() {
                     Email
                   </p>
                   <a
-                    href="mailto:media@doeximexpo.com"
+                    href="mailto:connect@prosira.in"
                     className="text-sm font-semibold hover:underline"
                   >
-                    media@doeximexpo.com
+                   connect@prosira.in
                   </a>
                 </div>
               </div>
@@ -892,7 +892,7 @@ export default function MediaCenterPage() {
             </div>
 
             <a
-              href="mailto:media@doeximexpo.com"
+              href="mailto:connect@prosira.in"
               className="mt-9 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-bold text-[#061AC9] transition hover:scale-105"
             >
               Contact Media Team <ArrowRight className="size-4" />
