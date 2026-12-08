@@ -104,8 +104,8 @@ export function Hero() {
             <div className="mt-16 flex w-full max-w-[600px] items-center gap-6 rounded-2xl border border-white/10 bg-[#07152c]/60 px-6 py-4 backdrop-blur-md">
               {[
                 { icon: Users, label: "Expected Visitors", value: "25k+" },
-                { icon: Store, label: "Exhibitors", value: "360+" },        
-                { icon: Package, label: "Product", value: "5k+" },
+                { icon: Store, label: "Verified Supppliers/Exhibitors", value: "360+" },        
+                { icon: Package, label: "Trending & Innovative Products", value: "5k+" },
                  { icon: Globe, label: "Countries", value: "30+" },
                 
               ].map(({ icon: Icon, label, value }) => (
