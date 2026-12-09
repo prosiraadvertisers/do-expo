@@ -22,17 +22,19 @@ export const metadata: Metadata = {
 export default function BuyerSellerMeetPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Buyer Seller Meet"
-        title="Connect. Source. Trade. Grow."
-        subtitle="Meet exporters, importers, manufacturers and buyers through curated B2B meetings designed to create meaningful trade opportunities."
-      />
+      <div className="mt-8">
+  <PageHero
+    eyebrow="Buyer Seller Meet"
+    title=""
+    subtitle=""
+  />
+</div>
 
       {/* Buyer Seller Meet Process */}
       <section className="w-full bg-[#f4f6f8] px-4 py-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-[1500px]">
 
-          <div className="mb-8 text-center">
+          {/* <div className="mb-8 text-center">
             <p className="text-sm font-semibold uppercase tracking-wider text-primary">
               How It Works
             </p>
@@ -45,7 +47,7 @@ export default function BuyerSellerMeetPage() {
               Share your business requirements and connect with relevant exporters,
               importers, manufacturers and buyers atdoexim Expo.
             </p>
-          </div>
+          </div> */}
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
 
