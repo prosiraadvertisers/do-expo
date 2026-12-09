@@ -59,8 +59,8 @@ export function Hero() {
             <div className="mt-8 flex w-full items-center justify-center gap-4 sm:gap-6">
               {[
                 { icon: Users, label: "Expected Visitors", value: "25k+" },
-                { icon: Store, label: "Exhibitors", value: "360+" },        
-                { icon: Package, label: "Product", value: "5k+" },
+                { icon: Store, label: "Verified Supppliers/Exhibitors", value: "360+" },        
+                { icon: Package, label: "Trending & Innovative Products", value: "5k+" },
                  { icon: Globe, label: "Countries", value: "30+" },
               ].map(({ icon: Icon, label, value }) => (
                 <span

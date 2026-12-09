@@ -3,9 +3,10 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, Handshake, Check } from 'lucide-react'
 import { Field, TextInput, PhoneInput, Select, RadioCards } from './fields'
+import { MultiSelectDropdown } from './multi-select-dropdown'
 import { FormSuccess } from './form-success'
 import { CtaButton, CtaLink } from '@/components/ui/cta'
-import { COUNTRIES } from '@/lib/event-data'
+import { COUNTRIES } from '@/lib/countries'
 
 const STATES_AND_CITIES: Record<string, string[]> = {
   'Andaman and Nicobar Islands': ['Port Blair', 'Diglipur', 'Mayabunder'],
@@ -49,8 +50,8 @@ const STATES_AND_CITIES: Record<string, string[]> = {
 const ORGANISATION_TYPES = ['Proprietorship', 'Partnership', 'Limited Liability Partnership (LLP)', 'Private Limited Company', 'Public Limited Company', 'One Person Company', 'Trust / Society', 'Other']
 const GST_TYPES = ['Regular', 'Composition', 'Unregistered', 'Other']
 const TITLES = ['Mr.', 'Mrs.', 'Ms.', 'Dr.', 'Prof.']
-const EXPORT_TURNOVER_OPTIONS = ['Nil', 'Up to INR 10 lakh', 'INR 10 lakh - 50 lakh', 'INR 50 lakh - 1 crore', 'INR 1 crore - 5 crore', 'Above INR 5 crore']
-const TURNOVER_OPTIONS = ['Up to INR 10 lakh', 'INR 10 lakh - 50 lakh', 'INR 50 lakh - 1 crore', 'INR 1 crore - 5 crore', 'INR 5 crore - 25 crore', 'Above INR 25 crore']
+const EXPORT_TURNOVER_OPTIONS = ['No Export / Nil', 'Below 1 Crore', '1 - 5 Crore', '5 - 25 Crore', '25 - 100 Crore', 'Above 100 Crore']
+const TURNOVER_OPTIONS = ['Below 1 Crore', '1 - 5 Crore', '5 - 25 Crore', '25 - 100 Crore', 'Above 100 Crore']
 const PRODUCT_CATEGORIES = [
   { key: 'industrySupplies', label: 'Industry Supplies & Services', products: ['Industrial supplies', 'Business services', 'Packaging', 'Logistics', 'Safety equipment'] },
   { key: 'automobile', label: 'Automobile', products: ['Auto components', 'Commercial vehicles', 'Passenger vehicles', 'Two-wheelers', 'EV components'] },
@@ -457,10 +458,14 @@ export function BuyerSellerForm({ compact = false }: { compact?: boolean }) {
                         <input type="checkbox" checked={profile.selected} onChange={(event) => setProduct(key, { selected: event.target.checked, products: event.target.checked ? profile.products : [] })} className="size-4 accent-primary" />
                         {label}
                       </label>
-                      <Select multiple disabled={!profile.selected} value={profile.products} onChange={(event) => setProduct(key, { products: Array.from(event.target.selectedOptions, (option) => option.value) })} className="min-h-24">
-                        {options.map((option) => <option key={option} value={option}>{option}</option>)}
-                      </Select>
-                      <Hint>Hold Ctrl (Windows) or Command (Mac) to select multiple products</Hint>
+                      <MultiSelectDropdown
+                        options={[...options]}
+                        value={profile.products}
+                        onChange={(selectedProducts) => setProduct(key, { products: selectedProducts })}
+                        placeholder="Select Products"
+                        disabled={!profile.selected}
+                        searchable
+                      />
                     </Field>
                     <Field label="HS Code">
                       <TextInput value={profile.hsCode} onChange={(event) => setProduct(key, { hsCode: event.target.value })} placeholder="Please enter HS Code" />
@@ -485,9 +490,14 @@ export function BuyerSellerForm({ compact = false }: { compact?: boolean }) {
               <TurnoverSelect value={form.annualExportTurnover} options={EXPORT_TURNOVER_OPTIONS} error={!!errors.annualExportTurnover} onChange={(value) => set('annualExportTurnover', value)} />
             </Field>
             <Field label="Countries of Export (If any)">
-              <Select multiple value={form.exportCountries} onChange={(event) => set('exportCountries', Array.from(event.target.selectedOptions, (option) => option.value))} className="min-h-24">
-                {COUNTRIES.filter((country) => country !== 'India').map((country) => <option key={country} value={country}>{country}</option>)}
-              </Select>
+              <MultiSelectDropdown
+                options={COUNTRIES.filter((country) => country !== 'India')}
+                value={form.exportCountries}
+                onChange={(countries) => set('exportCountries', countries)}
+                placeholder="Please select countries of export"
+                searchable
+                selectAll
+              />
             </Field>
 
             <div className="mt-2 md:col-span-2"><SectionTitle>Contact Person for RBSM Related Formalities</SectionTitle></div>
@@ -566,7 +576,7 @@ function TitleSelect({ value, error, disabled, onChange }: { value: string; erro
 }
 
 function TurnoverSelect({ value, options, error, onChange }: { value: string; options: string[]; error?: boolean; onChange: (value: string) => void }) {
-  return <Select value={value} error={error} onChange={(event) => onChange(event.target.value)}><option value="">Select Title</option>{options.map((option) => <option key={option}>{option}</option>)}</Select>
+  return <Select value={value} error={error} onChange={(event) => onChange(event.target.value)}><option value="">Select Turnover Range</option>{options.map((option) => <option key={option}>{option}</option>)}</Select>
 }
 
 function TagInput({ tags, draft, onDraftChange, onChange, placeholder }: { tags: string[]; draft: string; onDraftChange: (value: string) => void; onChange: (value: string[]) => void; placeholder: string }) {
