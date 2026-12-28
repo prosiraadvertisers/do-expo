@@ -59,12 +59,12 @@ export function Footer() {
           <div className="lg:col-span-2">
             <FooterHeading>Explore</FooterHeading>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <FooterLink href="/about">About</FooterLink>
+              {/* <FooterLink href="/about">About</FooterLink> */}
               <FooterLink href="/event">Event &amp; Agenda</FooterLink>
-              <FooterLink href="/seminar">Seminar</FooterLink>
-              <FooterLink href="/layout">Layout</FooterLink>
+              {/* <FooterLink href="/seminar">Seminar</FooterLink>
+              <FooterLink href="/layout">Layout</FooterLink> */}
               <FooterLink
-                href="https://www.prosira.in/work"
+                href="https://www.prosira.in/our-work"
                 target="_blank"
                 rel="noopener noreferrer"
               >
